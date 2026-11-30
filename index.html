@@ -1,0 +1,163 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><title>MONO — Task Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0e11;--panel:#171a20;--line:#2b3039;--muted:#9299a4;--text:#f0f2f5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#292e38,transparent 43%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}.shell{max-width:1400px;margin:auto;padding:30px clamp(16px,4vw,52px) 55px}.top,.hero,.toolbar,.foot{display:flex;justify-content:space-between;align-items:center;gap:14px}.top{margin-bottom:38px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.mark{width:39px;height:39px;border:1px solid #626a77;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(145deg,#343a45,#111318)}.brandname{font-weight:800;letter-spacing:.16em;font-size:13px}.sub,.muted,.foot{color:var(--muted)}.sub{font-size:11px;letter-spacing:.1em}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#20242b;color:var(--text);padding:10px 14px;border-radius:10px;font-weight:650;cursor:pointer}.btn:hover{border-color:#747d8b}.primary{background:#e7e9ed;color:#111318;border-color:#e7e9ed}.hero{align-items:end;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:.2em;color:#aeb5c0;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(30px,4vw,43px);letter-spacing:-.05em;line-height:1.1;margin:8px 0}.hero p{margin:0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}.stat{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#1c2027,#13151a)}.stat label{color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat strong{display:block;font-size:28px;margin-top:4px}.toolbar{margin-bottom:12px;flex-wrap:wrap}.search{flex:1;max-width:400px;min-width:200px}.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--text)}.btn.small{padding:7px 10px;font-size:12px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:#121419}table{width:100%;min-width:900px;border-collapse:collapse}thead{background:#1a1e25}th{padding:15px;text-align:left;color:#aeb5c0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid var(--line)}th button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-transform:inherit;letter-spacing:inherit}td{padding:12px 14px;border-bottom:1px solid #252a32}tbody tr:hover{background:#ffffff08}.num{color:#78818e;width:55px}.cell{width:100%;min-width:90px;padding:6px 7px;border:1px solid transparent;border-radius:6px;background:transparent;color:inherit;font:inherit}.cell:hover{border-color:#424955}.cell:focus{outline:0;border-color:#858e9c;background:#20242b}.date{color:#b8c0cb}.statusdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e3c58e;margin-right:7px}.statusdot.done{background:#a9d6bd}.statusdot.progress{background:#aebcdd}.icon{border:1px solid transparent;background:none;color:#aeb5c0;border-radius:7px;padding:5px 8px;cursor:pointer}.icon:hover{border-color:#59616e;color:white}.empty{text-align:center;padding:45px;color:var(--muted)}.empty b{display:block;color:#e6e8ec;margin-bottom:5px}.foot{font-size:11px;margin-top:13px;flex-wrap:wrap}dialog{width:min(540px,calc(100% - 24px));padding:0;border:1px solid #424955;border-radius:17px;background:#181b21;color:var(--text);box-shadow:0 25px 90px #000b}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.mh,.ma{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.mh h2{margin:0;font-size:18px}.mb{padding:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#aeb5c0;letter-spacing:.12em;text-transform:uppercase}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#101217;color:var(--text);font:inherit}.field textarea{min-height:75px}.ma{justify-content:flex-end;border-top:1px solid var(--line);border-bottom:0}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e7e9ed;color:#111318;padding:11px 16px;border-radius:10px;font-weight:700;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:650px){.shell{padding-top:20px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1}.hero{align-items:flex-start;flex-direction:column}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:23px}.stat label{font-size:9px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.search{max-width:none;width:100%}}
+</style>
+
+</head>
+<body>
+    <main class="shell">
+<header class="top">
+    <div class="brand">
+        <div class="mark">M.</div>
+        <div>
+            <div class="brandname">MONO / TRACKER</div>
+            <div class="sub">PERSONAL DATA WORKSPACE</div>
+        </div>
+    </div>
+    <div class="actions">
+        <button class="btn" id="importBtn">↑ Import JSON</button>
+        <button class="btn" id="exportBtn">↓ Export JSON</button>
+        <button class="btn primary" id="addBtn">＋ Add New</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+</header>
+
+<section class="hero"><div>
+    <div class="eyebrow">Overview / Workspace</div>
+        <h1>Data Tracker<span style="color:#858d99">.</span>
+        </h1>
+        <p>Kelola data, pantau progres, dan simpan semuanya di perangkatmu.</p>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <label>Total Aktif</label><strong id="total">0</strong>
+    </div>
+    <div class="stat"><label>Pending</label><strong id="pending">0</strong>
+    </div>
+    <div class="stat"><label>Selesai dikeluarkan</label><strong id="done">0</strong>
+    </div>
+</section>
+
+<div class="toolbar">
+    <div class="search">
+        <input id="search" placeholder="⌕  Cari data..." type="search">
+    </div>
+    <span class="muted" style="font-size:11px">Klik judul kolom untuk sorting</span>
+</div>
+
+<div class="tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th><button data-sort="title">Nama Data ↕</button></th><th><button data-sort="description">Keterangan ↕</button></th>
+                <th><button data-sort="owner">PIC ↕</button></th><th><button data-sort="status">Status ↕</button></th>
+                <th><button data-sort="date">Tanggal ↕</button></th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+            <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty"><b>Belum ada data</b>Tambahkan data pertama dengan tombol Add New.
+    </div>
+</div>
+
+<div class="foot">
+    <span id="info">Menampilkan 0 data</span>
+    <span>LOCAL STORAGE · AUTO-SAVE AKTIF</span>
+</div>
+</main>
+
+<dialog id="dlg"><form id="form">
+    <div class="mh">
+        <h2 id="dlgTitle">Tambah Data</h2>
+        <button type="button" class="icon" id="close">✕</button>
+    </div>
+    <div class="mb">
+        <div class="grid">
+            <div class="field full">
+                <label>Nama Data *</label>
+                <input id="title" required maxlength="120">
+            </div>
+            <div class="field full">
+                <label>Keterangan</label>
+                <textarea id="description" maxlength="500"></textarea>
+            </div>
+            <div class="field">
+                <label>PIC</label>
+                <input id="owner" maxlength="80">
+            </div>
+            <div class="field">
+                <label>Status *</label>
+                <select id="status">
+                    <option>Pending</option>
+                    <option>On Progress</option>
+                    <option>Hold</option>
+                    <option>Rilis</option>
+                    <option>Done</option>
+                </select>
+            </div>
+            <div class="field full">
+                <label>Tanggal</label>
+                <input id="date" type="date">
+            </div>
+        </div>
+    </div>
+    <div class="ma">
+        <button type="button" class="btn" id="cancel">Batal</button>
+        <button type="submit" class="btn primary">Simpan Data</button>
+    </div>
+</form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    (()=>{'use strict';
+    const KEY='mono_tracker_data_v1', $=id=>document.getElementById(id);let data=[],sortKey='createdAt',sortDir=-1,editId=null,doneCount=0,timer;
+    const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();
+    const isDone=s=>['rilis','done'].includes(String(s||'').trim().toLowerCase());
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function toast(s){
+        $('toast').textContent=s;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),2400)}
+
+    function save(){
+        try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('Gagal menyimpan. Periksa ruang browser.')}}
+
+    function load(){
+        try{let x=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(x))data=x.filter(r=>r&&r.id)}catch(e){toast('Data lokal rusak. Coba import backup JSON.')}}
+
+    function render(){
+        let q=$('search').value.toLowerCase().trim(),a=data.filter(r=>[r.title,r.description,r.owner,r.status,r.date].join(' ').toLowerCase().includes(q));a.sort((x,y)=>{let p=x[sortKey]||'',v=y[sortKey]||'';let c=String(p).localeCompare(String(v),'id',{numeric:true,sensitivity:'base'});return c*sortDir});$('rows').innerHTML=a.map((r,i)=>`<tr><td class="num">${String(i+1).padStart(2,'0')}</td><td><input class="cell" data-id="${esc(r.id)}" data-field="title" aria-label="Nama data" value="${esc(r.title)}"></td><td><input class="cell" data-id="${esc(r.id)}" data-field="description" aria-label="Keterangan" value="${esc(r.description)}"></td><td><input class="cell" data-id="${esc(r.id)}" data-field="owner" aria-label="PIC" value="${esc(r.owner)}"></td><td><select class="cell" data-id="${esc(r.id)}" data-field="status"><option ${r.status==='Pending'?'selected':''}>Pending</option><option ${r.status==='On Progress'?'selected':''}>On Progress</option><option ${r.status==='Hold'?'selected':''}>Hold</option><option ${r.status==='Rilis'?'selected':''}>Rilis</option><option ${r.status==='Done'?'selected':''}>Done</option></select></td><td><input class="cell date" type="date" data-id="${esc(r.id)}" data-field="date" value="${esc(r.date||'')}"></td><td><button class="icon" data-edit="${esc(r.id)}" title="Edit">✎</button><button class="icon" data-delete="${esc(r.id)}" title="Hapus">⌫</button></td></tr>`).join('');$('empty').style.display=a.length?'none':'block';$('total').textContent=data.length;$('pending').textContent=data.filter(r=>!isDone(r.status)).length;$('done').textContent=doneCount;$('info').textContent=`Menampilkan ${a.length} dari ${data.length} data aktif`;document.querySelectorAll('[data-sort]').forEach(b=>b.textContent=b.dataset.sort===sortKey?b.textContent.replace(/[↕↑↓]/,'')+(sortDir===1?' ↑':' ↓'):b.textContent.replace(/[↑↓]/,'↕'))}
+
+    function openAdd(){
+        editId=null;$('form').reset();$('dlgTitle').textContent='Tambah Data';$('date').value=new Date().toISOString().slice(0,10);$('dlg').showModal()}
+
+    function openEdit(id){
+        let r=data.find(x=>x.id===id);if(!r)return;editId=id;$('dlgTitle').textContent='Edit Data';['title','description','owner','status','date'].forEach(k=>$(k).value=r[k]||'');$('dlg').showModal()}
+
+    $('addBtn').onclick=openAdd;$('close').onclick=$('cancel').onclick=()=>$('dlg').close();$('form').onsubmit=e=>{e.preventDefault();let r={
+        title:$('title').value.trim(),description:$('description').value.trim(),owner:$('owner').value.trim(),status:$('status').value,date:$('date').value};if(!r.title)return;if(isDone(r.status)){
+            if(editId)data=data.filter(x=>x.id!==editId);doneCount++;save();render();$('dlg').close();toast('Status selesai: data dihapus dari daftar aktif.');return}if(editId){
+                let i=data.findIndex(x=>x.id===editId);if(i>=0)data[i]={...data[i],...r,updatedAt:new Date().toISOString()}}else data.push({id:uid(),...r,createdAt:new Date().toISOString()});save();render();$('dlg').close();toast('Data tersimpan otomatis.')};
+
+    $('rows').addEventListener('change',e=>{let el=e.target;if(!el.dataset.field)return;let r=data.find(x=>x.id===el.dataset.id);if(!r)return;if(el.dataset.field==='status'&&isDone(el.value)){data=data.filter(x=>x.id!==r.id);doneCount++;save();render();toast(`"${r.title}" dihapus karena status ${el.value}.`);return}r[el.dataset.field]=el.value;r.updatedAt=new Date().toISOString();save();render();toast('Tersimpan otomatis.')});
+
+    $('rows').addEventListener('click',e=>{let a=e.target.closest('[data-edit]'),d=e.target.closest('[data-delete]');if(a)openEdit(a.dataset.edit);if(d){let r=data.find(x=>x.id===d.dataset.delete);if(r&&confirm(`Hapus "${r.title}"?`)){data=data.filter(x=>x.id!==r.id);save();render();toast('Data dihapus.')}}});
+
+    document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{
+        let k=b.dataset.sort;if(k===sortKey)sortDir*=-1;else{sortKey=k;sortDir=1}render()});$('search').oninput=render;
+
+    $('exportBtn').onclick=()=>{let blob=new 
+        Blob([JSON.stringify({app:'MONO Task Tracker',version:1,exportedAt:new Date().toISOString(),items:data},null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='mono-tracker-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(u);toast('Backup JSON berhasil diekspor.')};
+
+    $('importBtn').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{
+        let x=JSON.parse(await f.text()),list=Array.isArray(x)?x:x.items;if(!Array.isArray(list))throw Error('Struktur file tidak sesuai.');let clean=list.filter(r=>r&&typeof r.title==='string').map(r=>({id:String(r.id||uid()),title:r.title,description:String(r.description||''),owner:String(r.owner||''),status:String(r.status||'Pending'),date:String(r.date||''),createdAt:r.createdAt||new Date().toISOString()}));if(confirm(`Impor ${clean.length} data? Data aktif sekarang akan diganti.`)){data=clean.filter(r=>!isDone(r.status));doneCount=0;save();render();toast(`${data.length} data berhasil diimpor.`)}}catch(err){alert('Import gagal: '+err.message)}finally{e.target.value=''}};
+    load();render();
+    })();
+</script>
+</body>
+</html>
