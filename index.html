@@ -22,7 +22,6 @@
 [data-theme="light"] .empty b{color:#263142}
 [data-theme="light"] .icon{color:#5d6878}
 [data-theme="light"] .toast{background:#202733;color:#fff}
-
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 80% -10%,#292e38,transparent 43%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
 .shell{max-width:1500px;margin:auto;padding:30px clamp(16px,4vw,52px) 55px}
@@ -70,7 +69,6 @@ tbody tr:hover{background:var(--rowhover)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:650px){.shell{padding-top:20px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1}.hero{align-items:flex-start;flex-direction:column}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:23px}.search{max-width:none;width:100%}}
 </style>
-
 <!-- SheetJS digunakan untuk membuat file Excel .xlsx langsung dari browser. -->
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
@@ -202,6 +200,13 @@ $('rows').addEventListener('input',e=>{
   if(el.dataset.field==='blNo')el.value=el.value.replace(/\D/g,'').slice(0,9);
   if(el.dataset.field==='idNumber')el.value=el.value.replace(/\D/g,'').slice(0,5);
   row[el.dataset.field]=el.value;
+  if(el.dataset.field==='keterangan' && isReleased(row.keterangan)){
+    data=data.filter(r=>r.id!==row.id);
+    save();
+    render();
+    toast('Baris otomatis dihapus karena keterangan berstatus rilis.');
+    return;
+  }
   save();
   $('total').textContent=data.length;
   $('withDoc').textContent=data.filter(r=>r.dokumen.trim()!=='').length;
@@ -234,7 +239,20 @@ $('excelBtn').addEventListener('click',()=>{
   ws['!autofilter']={ref:ws['!ref']};
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,ws,'Outstanding');
-  XLSX.writeFile(wb,'Outstanding_Belum_Rilis_'+new Date().toISOString().slice(0,10)+'.xlsx');
+  const counterKey = 'outstanding_excel_download_count';
+  const nomorUrut = Number(localStorage.getItem(counterKey) || 0) + 1;
+
+  // Simpan nomor urut download
+  localStorage.setItem(counterKey, nomorUrut);
+
+  // Ambil tanggal hari ini
+  const tanggal = new Date().toISOString().slice(0, 10);
+
+  // Buat nama file Excel
+  const namaFile = `Outstanding_${nomorUrut}_${tanggal}.xlsx`;
+
+  XLSX.writeFile(wb, namaFile);
+
   toast('File Excel berhasil dibuat.');
 });
 $('backupBtn').addEventListener('click',()=>{
