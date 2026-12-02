@@ -9,7 +9,7 @@
 :root{color-scheme:dark;--bg:#0d0e11;--panel:#171a20;--line:#2b3039;--muted:#9299a4;--text:#f0f2f5;--accent:#b9c8e5;--surface:#121419;--header:#1a1e25;--rowhover:#ffffff08;--inputfocus:#20242b;--stat1:#1c2027;--stat2:#13151a}
 [data-theme="light"]{color-scheme:light;--bg:#f3f5f8;--panel:#ffffff;--line:#d8dde5;--muted:#687384;--text:#202733;--surface:#ffffff;--header:#e9edf3;--rowhover:#1720330a;--inputfocus:#f0f3f8;--stat1:#ffffff;--stat2:#f5f7fa}
 [data-theme="light"] body{background:radial-gradient(ellipse at 80% -10%,#e1e8f2,transparent 43%),var(--bg)}
-[data-theme="light"] .mark{background:linear-gradient(145deg,#e8edf5,#ffffff);border-color:#c4ccd8}
+[data-theme="light"] .mark{background:linear-gradient(145deg,#e8edf5,#fff);border-color:#c4ccd8}
 [data-theme="light"] .btn{background:#fff;color:#263142}
 [data-theme="light"] .primary{background:#202733;color:#fff;border-color:#202733}
 [data-theme="light"] .excel{background:#e2f2e8;border-color:#b8ddc5;color:#205b39}
@@ -26,259 +26,90 @@
 body{margin:0;background:radial-gradient(ellipse at 80% -10%,#292e38,transparent 43%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
 .shell{max-width:1500px;margin:auto;padding:30px clamp(16px,4vw,52px) 55px}
 .top,.hero,.toolbar,.foot{display:flex;justify-content:space-between;align-items:center;gap:14px}
-.top{margin-bottom:38px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}
-.mark{width:39px;height:39px;border:1px solid #626a77;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(145deg,#343a45,#111318)}
-.brandname{font-weight:800;letter-spacing:.13em;font-size:13px}
-.sub,.muted,.foot{color:var(--muted)}
-.sub{font-size:11px;letter-spacing:.1em}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:#20242b;color:var(--text);padding:10px 14px;border-radius:10px;font-weight:650;cursor:pointer}
-.btn:hover{border-color:#747d8b}
-.primary{background:#e7e9ed;color:#111318;border-color:#e7e9ed}
-.excel{background:#1d4936;border-color:#32694d;color:#e5fff0}
-.hero{align-items:end;margin-bottom:22px}
-.eyebrow{font-size:10px;letter-spacing:.2em;color:#aeb5c0;text-transform:uppercase;font-weight:700}
-.hero h1{font-size:clamp(30px,4vw,43px);letter-spacing:-.05em;line-height:1.1;margin:8px 0}
-.hero p{margin:0;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
-.stat{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,var(--stat1),var(--stat2))}
-.stat label{color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
-.stat strong{display:block;font-size:28px;margin-top:4px}
-.toolbar{margin-bottom:12px;flex-wrap:wrap}
-.search{flex:1;max-width:440px;min-width:200px}
-.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--text)}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
-table{width:100%;min-width:980px;border-collapse:collapse}
-thead{background:var(--header)}
-th{padding:15px;text-align:left;color:#aeb5c0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid var(--line)}
-td{padding:8px 10px;border-bottom:1px solid #252a32;vertical-align:middle}
-tbody tr:hover{background:var(--rowhover)}
-.num{color:#78818e;width:65px;text-align:center;font-variant-numeric:tabular-nums}
-.cell{width:100%;min-width:110px;padding:8px;border:1px solid transparent;border-radius:6px;background:transparent;color:inherit;font:inherit}
-.cell:hover{border-color:#424955}
-.cell:focus{outline:0;border-color:#858e9c;background:#20242b}
-.cell.date{min-width:140px;color:#b8c0cb}
-.actions-cell{white-space:nowrap;text-align:center}
-.icon{border:1px solid transparent;background:none;color:#aeb5c0;border-radius:7px;padding:6px 9px;cursor:pointer}
-.icon:hover{border-color:#59616e;color:white}
-.empty{text-align:center;padding:45px;color:var(--muted)}
-.empty b{display:block;color:#e6e8ec;margin-bottom:5px}
-.foot{font-size:11px;margin-top:13px;flex-wrap:wrap}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e7e9ed;color:#111318;padding:11px 16px;border-radius:10px;font-weight:700;transition:.2s;pointer-events:none;z-index:10}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:650px){.shell{padding-top:20px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1}.hero{align-items:flex-start;flex-direction:column}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:23px}.search{max-width:none;width:100%}}
+.top{margin-bottom:38px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.mark{width:39px;height:39px;border:1px solid #626a77;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(145deg,#343a45,#111318)}
+.brandname{font-weight:800;letter-spacing:.13em;font-size:13px}.sub,.muted,.foot{color:var(--muted)}.sub{font-size:11px;letter-spacing:.1em}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#20242b;color:var(--text);padding:10px 14px;border-radius:10px;font-weight:650;cursor:pointer}.btn:hover{border-color:#747d8b}.btn:disabled{opacity:.55;cursor:wait}.primary{background:#e7e9ed;color:#111318;border-color:#e7e9ed}.excel{background:#1d4936;border-color:#32694d;color:#e5fff0}
+.hero{align-items:end;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:.2em;color:#aeb5c0;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(30px,4vw,43px);letter-spacing:-.05em;line-height:1.1;margin:8px 0}.hero p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}.stat{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,var(--stat1),var(--stat2))}.stat label{color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat strong{display:block;font-size:28px;margin-top:4px}
+.toolbar{margin-bottom:12px;flex-wrap:wrap}.search{flex:1;max-width:440px;min-width:200px}.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--text)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:var(--surface)}table{width:100%;min-width:980px;border-collapse:collapse}thead{background:var(--header)}th{padding:15px;text-align:left;color:#aeb5c0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:8px 10px;border-bottom:1px solid #252a32;vertical-align:middle}tbody tr:hover{background:var(--rowhover)}.num{color:#78818e;width:65px;text-align:center;font-variant-numeric:tabular-nums}.cell{width:100%;min-width:110px;padding:8px;border:1px solid transparent;border-radius:6px;background:transparent;color:inherit;font:inherit}.cell:hover{border-color:#424955}.cell:focus{outline:0;border-color:#858e9c;background:#20242b}.cell.date{min-width:140px;color:#b8c0cb}.actions-cell{white-space:nowrap;text-align:center}.icon{border:1px solid transparent;background:none;color:#aeb5c0;border-radius:7px;padding:6px 9px;cursor:pointer}.icon:hover{border-color:#59616e;color:white}.empty{text-align:center;padding:45px;color:var(--muted)}.empty b{display:block;color:#e6e8ec;margin-bottom:5px}.foot{font-size:11px;margin-top:13px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e7e9ed;color:#111318;padding:11px 16px;border-radius:10px;font-weight:700;transition:.2s;pointer-events:none;z-index:30;max-width:calc(100vw - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 80% -10%,#292e38,transparent 43%),var(--bg)}.auth-card{width:min(100%,420px);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 24px 80px #0005}.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}.auth-card h1{font-size:25px;letter-spacing:-.04em;margin:0 0 5px}.auth-card p{color:var(--muted);margin:0 0 22px}.field-label{display:block;font-size:12px;color:var(--muted);margin:14px 0 6px}.auth-input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}.auth-input:focus{outline:1px solid #858e9c}.auth-card .btn{width:100%;margin-top:18px}.auth-error{color:#ff9292;font-size:12px;min-height:18px;margin-top:10px}.user-chip{color:var(--muted);font-size:11px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:650px){.shell{padding-top:20px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1}.hero{align-items:flex-start;flex-direction:column}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:23px}.search{max-width:none;width:100%}.user-chip{max-width:100%}}
 </style>
-<!-- SheetJS digunakan untuk membuat file Excel .xlsx langsung dari browser. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
-<main class="shell">
+<section class="auth-screen" id="authScreen" hidden>
+  <form class="auth-card" id="loginForm">
+    <div class="auth-brand"><div class="mark">OB</div><div><div class="brandname">OUTSTANDING / TRACKER</div><div class="sub">SECURE DATA WORKSPACE</div></div></div>
+    <h1>Welcome back.</h1><p>Login untuk mengakses Outstanding Data Workspace.</p>
+    <label class="field-label" for="email">Email</label><input class="auth-input" id="email" type="email" autocomplete="username" placeholder="nama@perusahaan.com" required>
+    <label class="field-label" for="password">Password</label><input class="auth-input" id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+    <button class="btn primary" id="loginBtn" type="submit">Login ke Workspace</button>
+    <div class="auth-error" id="authError" role="alert"></div>
+    <div class="sub" style="margin-top:14px">Akun dibuat oleh administrator.</div>
+  </form>
+</section>
+<main class="shell" id="app" hidden>
   <header class="top">
-    <div class="brand">
-      <div class="mark">OB</div>
-      <div>
-        <div class="brandname">OUTSTANDING / TRACKER</div>
-        <div class="sub">DATA WORKSPACE</div>
-      </div>
-    </div>
+    <div class="brand"><div class="mark">OB</div><div><div class="brandname">OUTSTANDING / TRACKER</div><div class="sub">DATA WORKSPACE · CLOUD SYNC</div></div></div>
     <div class="actions">
+      <span class="user-chip" id="userEmail">Signed in</span>
       <button class="btn" id="themeBtn" type="button" aria-label="Ganti tema">☀️ Light Mode</button>
       <button class="btn" id="importBtn" type="button">↑ Import JSON</button>
       <button class="btn" id="backupBtn" type="button">↓ Backup JSON</button>
       <button class="btn excel" id="excelBtn" type="button">↓ Download Excel</button>
       <button class="btn primary" id="addBtn" type="button">＋ Tambah Baris</button>
+      <button class="btn" id="logoutBtn" type="button">Logout</button>
       <input id="file" type="file" accept=".json,application/json" hidden>
     </div>
   </header>
-
-  <section class="hero">
-    <div>
-      <div class="eyebrow">Overview / Outstanding Data</div>
-      <h1>Outstanding Belum Rilis<span style="color:#858d99">.</span></h1>
-      <p>Isi dan kelola data secara manual. Perubahan tersimpan otomatis di browser.</p>
-    </div>
-  </section>
-
-  <section class="stats">
-    <div class="stat"><label>Total Data</label><strong id="total">0</strong></div>
-    <div class="stat"><label>Data dengan Dokumen</label><strong id="withDoc">0</strong></div>
-  </section>
-
-  <div class="toolbar">
-    <div class="search"><input id="search" placeholder="⌕  Cari Tanggal, BL NO, ID, Keterangan, atau Dokumen..." type="search"></div>
-    <span class="muted" style="font-size:11px">Klik sel untuk mengisi atau mengubah data</span>
-  </div>
-
-  <div class="tablewrap">
-    <table>
-      <thead><tr>
-        <th style="width:70px">No</th>
-        <th>Tanggal</th>
-        <th>BL NO</th>
-        <th>ID</th>
-        <th>Keterangan</th>
-        <th>Dokumen</th>
-        <th style="width:75px">Aksi</th>
-      </tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <div class="empty" id="empty"><b>Belum ada data</b>Klik “Tambah Baris” untuk mulai mengisi data.</div>
-  </div>
-  <div class="foot">
-    <span id="info">Menampilkan 0 data</span>
-    <span>LOCAL STORAGE · AUTO-SAVE AKTIF</span>
-  </div>
+  <section class="hero"><div><div class="eyebrow">Overview / Outstanding Data</div><h1>Outstanding Belum Rilis<span style="color:#858d99">.</span></h1><p>Data tersimpan di cloud dan tersinkron untuk semua pengguna.</p></div></section>
+  <section class="stats"><div class="stat"><label>Total Data</label><strong id="total">0</strong></div><div class="stat"><label>Data dengan Dokumen</label><strong id="withDoc">0</strong></div></section>
+  <div class="toolbar"><div class="search"><input id="search" placeholder="⌕  Cari Tanggal, BL NO, ID, Keterangan, atau Dokumen..." type="search"></div><span class="muted" style="font-size:11px">Klik sel untuk mengisi atau mengubah data</span></div>
+  <div class="tablewrap"><table><thead><tr><th style="width:70px">No</th><th>Tanggal</th><th>BL NO</th><th>ID</th><th>Keterangan</th><th>Dokumen</th><th style="width:75px">Aksi</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty"><b>Belum ada data</b>Klik “Tambah Baris” untuk mulai mengisi data.</div></div>
+  <div class="foot"><span id="info">Menampilkan 0 data</span><span id="syncInfo">SUPABASE CLOUD · CONNECTING</span></div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
 (()=>{'use strict';
-const KEY='outstanding_belum_rilis_v1', THEME_KEY='outstanding_theme_v1';
+const SUPABASE_URL='https://bfdbvahsxhuangqjrcmk.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_A3tORag01q8yVvFILmMKnA_rXsQ1J0i';
+const TABLE='mono_records';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
-let data=[],toastTimer;
-function applyTheme(theme){document.documentElement.dataset.theme=theme;$('themeBtn').textContent=theme==='dark'?'☀️ Light Mode':'🌙 Dark Mode';$('themeBtn').setAttribute('aria-label',theme==='dark'?'Aktifkan light mode':'Aktifkan dark mode');}
-function initTheme(){let saved=localStorage.getItem(THEME_KEY)||'dark';applyTheme(saved==='light'?'light':'dark');}
-$('themeBtn').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(next);localStorage.setItem(THEME_KEY,next);});
-const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2);
+let data=[],currentUser=null,toastTimer=null,realtimeChannel=null,isLoading=false;
 const isReleased=value=>String(value??'').trim().toLocaleLowerCase('id-ID')==='rilis';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(message){
-  $('toast').textContent=message;$('toast').classList.add('show');
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600);
-}
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(data));}
-  catch(e){toast('Gagal menyimpan. Penyimpanan browser mungkin penuh.');}
-}
-function load(){
-  try{
-    const saved=JSON.parse(localStorage.getItem(KEY)||'[]');
-    if(Array.isArray(saved)){
-      data=saved.filter(r=>r&&r.id).map(r=>({
-        id:String(r.id),tanggal:String(r.tanggal||''),blNo:String(r.blNo||''),
-        idNumber:String(r.idNumber||''),keterangan:String(r.keterangan||''),dokumen:String(r.dokumen||'')
-      }));
-      const activeRows=data.filter(r=>!isReleased(r.keterangan));
-      if(activeRows.length!==data.length){data=activeRows;save();}
-    }
-  }catch(e){toast('Data lokal tidak dapat dibaca.');}
-}
-function render(){
-  const q=$('search').value.toLowerCase().trim();
-  const visible=data.map((r,index)=>({...r,index})).filter(r=>
-    [r.tanggal,r.blNo,r.idNumber,r.keterangan,r.dokumen].join(' ').toLowerCase().includes(q)
-  );
-  $('rows').innerHTML=visible.map((r)=>`
-    <tr>
-      <td class="num">${r.index+1}</td>
-      <td><input class="cell date" type="date" aria-label="Tanggal baris ${r.index+1}" data-id="${esc(r.id)}" data-field="tanggal" value="${esc(r.tanggal)}"></td>
-      <td><input class="cell" type="text" inputmode="numeric" aria-label="BL NO baris ${r.index+1}" placeholder="Masukkan BL NO" data-id="${esc(r.id)}" data-field="blNo" maxlength="9" value="${esc(r.blNo)}"></td>
-      <td><input class="cell" type="text" inputmode="numeric" aria-label="ID baris ${r.index+1}" placeholder="Masukkan ID" data-id="${esc(r.id)}" data-field="idNumber" maxlength="5" value="${esc(r.idNumber)}"></td>
-      <td><input class="cell" type="text" aria-label="Keterangan baris ${r.index+1}" placeholder="Masukkan keterangan" data-id="${esc(r.id)}" data-field="keterangan" value="${esc(r.keterangan)}"></td>
-      <td><input class="cell" type="text" aria-label="Dokumen baris ${r.index+1}" placeholder="Masukkan dokumen" data-id="${esc(r.id)}" data-field="dokumen" value="${esc(r.dokumen)}"></td>
-      <td class="actions-cell"><button class="icon" type="button" data-delete="${esc(r.id)}" title="Hapus baris" aria-label="Hapus baris ${r.index+1}">⌫</button></td>
-    </tr>`).join('');
-  $('empty').style.display=visible.length?'none':'block';
-  $('total').textContent=data.length;
-  $('withDoc').textContent=data.filter(r=>r.dokumen.trim()!=='').length;
-  $('info').textContent=`Menampilkan ${visible.length} dari ${data.length} baris`;
-}
-function addRow(){
-  data.push({id:uid(),tanggal:'',blNo:'',idNumber:'',keterangan:'',dokumen:''});
-  save();render();
-  const inputs=$('rows').querySelectorAll('tr:last-child input');
-  if(inputs.length)inputs[1].focus();
-}
-$('addBtn').addEventListener('click',addRow);
-$('search').addEventListener('input',render);
-$('rows').addEventListener('input',e=>{
-  const el=e.target;
-  if(!el.matches('[data-field]'))return;
-  const row=data.find(r=>r.id===el.dataset.id);
-  if(!row)return;
-  if(el.dataset.field==='blNo')el.value=el.value.replace(/\D/g,'').slice(0,9);
-  if(el.dataset.field==='idNumber')el.value=el.value.replace(/\D/g,'').slice(0,5);
-  row[el.dataset.field]=el.value;
-  if(el.dataset.field==='keterangan' && isReleased(row.keterangan)){
-    data=data.filter(r=>r.id!==row.id);
-    save();
-    render();
-    toast('Baris otomatis dihapus karena keterangan berstatus rilis.');
-    return;
-  }
-  save();
-  $('total').textContent=data.length;
-  $('withDoc').textContent=data.filter(r=>r.dokumen.trim()!=='').length;
-});
-$('rows').addEventListener('change',e=>{
-  if(e.target.matches('[data-field]')){save();toast('Perubahan tersimpan otomatis.');}
-});
-$('rows').addEventListener('click',e=>{
-  const btn=e.target.closest('[data-delete]');
-  if(!btn)return;
-  const row=data.find(r=>r.id===btn.dataset.delete);
-  if(row&&confirm('Hapus baris ini?')){
-    data=data.filter(r=>r.id!==row.id);save();render();toast('Baris berhasil dihapus.');
-  }
-});
-function exportRows(){
-  return data.map((r,i)=>({
-    'No':i+1,'Tanggal':r.tanggal,'BL NO':r.blNo,'ID':r.idNumber,
-    'Keterangan':r.keterangan,'Dokumen':r.dokumen
-  }));
-}
-$('excelBtn').addEventListener('click',()=>{
-  if(!data.length){toast('Belum ada data untuk diekspor.');return;}
-  if(typeof XLSX==='undefined'){
-    alert('Fitur Excel belum termuat. Periksa koneksi internet, lalu muat ulang halaman dan coba kembali.');
-    return;
-  }
-  const ws=XLSX.utils.json_to_sheet(exportRows(),{header:['No','Tanggal','BL NO','ID','Keterangan','Dokumen']});
-  ws['!cols']=[{wch:7},{wch:15},{wch:18},{wch:14},{wch:28},{wch:28}];
-  ws['!autofilter']={ref:ws['!ref']};
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,ws,'Outstanding');
-  const counterKey = 'outstanding_excel_download_count';
-  const nomorUrut = Number(localStorage.getItem(counterKey) || 0) + 1;
-
-  // Simpan nomor urut download
-  localStorage.setItem(counterKey, nomorUrut);
-
-  // Ambil tanggal hari ini
-  const tanggal = new Date().toISOString().slice(0, 10);
-
-  // Buat nama file Excel
-  const namaFile = `Outstanding_${nomorUrut}_${tanggal}.xlsx`;
-
-  XLSX.writeFile(wb, namaFile);
-
-  toast('File Excel berhasil dibuat.');
-});
-$('backupBtn').addEventListener('click',()=>{
-  const blob=new Blob([JSON.stringify({app:'Outstanding Belum Rilis',version:1,items:data},null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='outstanding-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup JSON berhasil diunduh.');
-});
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2800);}
+function setBusy(busy){['loginBtn','addBtn','importBtn','backupBtn','excelBtn','logoutBtn'].forEach(id=>{if($(id))$(id).disabled=busy;});}
+function applyTheme(theme){document.documentElement.dataset.theme=theme;$('themeBtn').textContent=theme==='dark'?'☀️ Light Mode':'🌙 Dark Mode';$('themeBtn').setAttribute('aria-label',theme==='dark'?'Aktifkan light mode':'Aktifkan dark mode');}
+applyTheme(localStorage.getItem('outstanding_theme_v1')==='light'?'light':'dark');
+$('themeBtn').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(next);localStorage.setItem('outstanding_theme_v1',next);});
+function showLogin(message=''){$('app').hidden=true;$('authScreen').hidden=false;$('authError').textContent=message;}
+function showApp(user){currentUser=user;$('authScreen').hidden=true;$('app').hidden=false;$('userEmail').textContent=user.email||'Signed in';}
+function fromDb(row){return{id:row.id,tanggal:row.tanggal||'',blNo:row.bl_no||'',idNumber:row.id_number||'',keterangan:row.keterangan||'',dokumen:row.dokumen||''};}
+function toDb(row){return{tanggal:row.tanggal||null,bl_no:row.blNo||null,id_number:row.idNumber||null,keterangan:row.keterangan||null,dokumen:row.dokumen||null};}
+async function loadRecords(showMessage=false){if(!currentUser||isLoading)return;isLoading=true;$('syncInfo').textContent='SUPABASE CLOUD · SYNCING';try{const{data:rows,error}=await client.from(TABLE).select('*').order('created_at',{ascending:true});if(error)throw error;data=(rows||[]).filter(r=>!isReleased(r.keterangan)).map(fromDb);render();$('syncInfo').textContent='SUPABASE CLOUD · LIVE';if(showMessage)toast('Data berhasil dimuat dari cloud.');}catch(err){console.error(err);$('syncInfo').textContent='SUPABASE CLOUD · ERROR';toast('Gagal memuat data: '+err.message);}finally{isLoading=false;}}
+function subscribeRealtime(){if(realtimeChannel)client.removeChannel(realtimeChannel);realtimeChannel=client.channel('mono-records-live').on('postgres_changes',{event:'*',schema:'public',table:TABLE},()=>loadRecords()).subscribe(status=>{if(status==='SUBSCRIBED')$('syncInfo').textContent='SUPABASE CLOUD · LIVE';else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')$('syncInfo').textContent='REALTIME · RECONNECTING';});}
+function render(){const q=$('search').value.toLowerCase().trim();const visible=data.map((r,index)=>({...r,index})).filter(r=>[r.tanggal,r.blNo,r.idNumber,r.keterangan,r.dokumen].join(' ').toLowerCase().includes(q));$('rows').innerHTML=visible.map(r=>`<tr><td class="num">${r.index+1}</td><td><input class="cell date" type="date" aria-label="Tanggal baris ${r.index+1}" data-id="${esc(r.id)}" data-field="tanggal" value="${esc(r.tanggal)}"></td><td><input class="cell" type="text" inputmode="numeric" aria-label="BL NO baris ${r.index+1}" placeholder="Masukkan BL NO" data-id="${esc(r.id)}" data-field="blNo" maxlength="9" value="${esc(r.blNo)}"></td><td><input class="cell" type="text" inputmode="numeric" aria-label="ID baris ${r.index+1}" placeholder="Masukkan ID" data-id="${esc(r.id)}" data-field="idNumber" maxlength="5" value="${esc(r.idNumber)}"></td><td><input class="cell" type="text" aria-label="Keterangan baris ${r.index+1}" placeholder="Masukkan keterangan" data-id="${esc(r.id)}" data-field="keterangan" value="${esc(r.keterangan)}"></td><td><input class="cell" type="text" aria-label="Dokumen baris ${r.index+1}" placeholder="Masukkan dokumen" data-id="${esc(r.id)}" data-field="dokumen" value="${esc(r.dokumen)}"></td><td class="actions-cell"><button class="icon" type="button" data-delete="${esc(r.id)}" title="Hapus baris" aria-label="Hapus baris ${r.index+1}">⌫</button></td></tr>`).join('');$('empty').style.display=visible.length?'none':'block';$('total').textContent=data.length;$('withDoc').textContent=data.filter(r=>r.dokumen.trim()!=='').length;$('info').textContent=`Menampilkan ${visible.length} dari ${data.length} baris`;}
+async function addRow(){if(!currentUser)return;setBusy(true);try{const{data:row,error}=await client.from(TABLE).insert({created_by:currentUser.id}).select().single();if(error)throw error;data.push(fromDb(row));render();const inputs=$('rows').querySelectorAll('tr:last-child input');if(inputs.length)inputs[1].focus();toast('Baris baru ditambahkan ke cloud.');}catch(err){console.error(err);toast('Gagal menambah baris: '+err.message);}finally{setBusy(false);}}
+$('addBtn').addEventListener('click',addRow);$('search').addEventListener('input',render);
+$('rows').addEventListener('input',e=>{const el=e.target;if(!el.matches('[data-field]'))return;if(el.dataset.field==='blNo')el.value=el.value.replace(/\D/g,'').slice(0,9);if(el.dataset.field==='idNumber')el.value=el.value.replace(/\D/g,'').slice(0,5);const row=data.find(r=>r.id===el.dataset.id);if(row){row[el.dataset.field]=el.value;$('withDoc').textContent=data.filter(r=>r.dokumen.trim()!=='').length;}});
+$('rows').addEventListener('change',async e=>{const el=e.target;if(!el.matches('[data-field]'))return;const row=data.find(r=>r.id===el.dataset.id);if(!row)return;row[el.dataset.field]=el.value;if(isReleased(row.keterangan)){if(!confirm('Keterangan berisi Rilis. Hapus baris ini dari daftar bersama?')){row.keterangan='';el.value='';}else{const{error}=await client.from(TABLE).delete().eq('id',row.id);if(error){toast('Gagal menghapus data: '+error.message);await loadRecords();return;}data=data.filter(r=>r.id!==row.id);render();toast('Data Rilis dihapus dari daftar bersama.');return;}}
+try{const{error}=await client.from(TABLE).update({...toDb(row),updated_at:new Date().toISOString()}).eq('id',row.id);if(error)throw error;toast('Perubahan tersimpan ke cloud.');}catch(err){toast('Gagal menyimpan: '+err.message);await loadRecords();}});
+$('rows').addEventListener('click',async e=>{const btn=e.target.closest('[data-delete]');if(!btn)return;const row=data.find(r=>r.id===btn.dataset.delete);if(!row||!confirm('Hapus baris ini dari database bersama?'))return;try{const{error}=await client.from(TABLE).delete().eq('id',row.id);if(error)throw error;data=data.filter(r=>r.id!==row.id);render();toast('Baris berhasil dihapus.');}catch(err){toast('Gagal menghapus: '+err.message);}});
+function exportRows(){return data.map((r,i)=>({'No':i+1,'Tanggal':r.tanggal,'BL NO':r.blNo,'ID':r.idNumber,'Keterangan':r.keterangan,'Dokumen':r.dokumen}));}
+$('excelBtn').addEventListener('click',()=>{if(!data.length){toast('Belum ada data untuk diekspor.');return;}if(typeof XLSX==='undefined'){alert('Fitur Excel belum termuat. Periksa koneksi internet, lalu muat ulang halaman.');return;}const ws=XLSX.utils.json_to_sheet(exportRows(),{header:['No','Tanggal','BL NO','ID','Keterangan','Dokumen']});ws['!cols']=[{wch:7},{wch:15},{wch:18},{wch:14},{wch:28},{wch:28}];ws['!autofilter']={ref:ws['!ref']};const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Outstanding');const counterKey='outstanding_excel_download_count';const nomorUrut=Number(localStorage.getItem(counterKey)||0)+1;localStorage.setItem(counterKey,nomorUrut);const tanggal=new Date().toISOString().slice(0,10);XLSX.writeFile(wb,`Outstanding_${nomorUrut}_${tanggal}.xlsx`);toast('File Excel berhasil dibuat.');});
+$('backupBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'Outstanding Belum Rilis',version:2,items:data.map(r=>({tanggal:r.tanggal,blNo:r.blNo,idNumber:r.idNumber,keterangan:r.keterangan,dokumen:r.dokumen}))},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='outstanding-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup JSON berhasil diunduh.');});
 $('importBtn').addEventListener('click',()=>$('file').click());
-$('file').addEventListener('change',async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try{
-    const parsed=JSON.parse(await file.text()),list=Array.isArray(parsed)?parsed:parsed.items;
-    if(!Array.isArray(list))throw new Error('Format JSON tidak sesuai.');
-    const clean=list.map(r=>({
-      id:String(r.id||uid()),tanggal:String(r.tanggal||r.date||''),
-      blNo:String(r.blNo||r.bl_no||''),idNumber:String(r.idNumber||r.id_value||''),
-      keterangan:String(r.keterangan||r.description||''),dokumen:String(r.dokumen||r.document||'')
-    }));
-    if(confirm(`Impor ${clean.length} baris? Data saat ini akan diganti.`)){
-      data=clean;save();render();toast(`${data.length} baris berhasil diimpor.`);
-    }
-  }catch(err){alert('Import gagal: '+err.message);}
-  finally{e.target.value='';}
-});
-initTheme();load();render();
+$('file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text()),list=Array.isArray(parsed)?parsed:parsed.items;if(!Array.isArray(list))throw new Error('Format JSON tidak sesuai.');const clean=list.map(r=>({tanggal:String(r.tanggal||r.date||'')||null,bl_no:String(r.blNo||r.bl_no||'' )||null,id_number:String(r.idNumber||r.id_number||r.id_value||'')||null,keterangan:String(r.keterangan||r.description||'')||null,dokumen:String(r.dokumen||r.document||'')||null})).filter(r=>!isReleased(r.keterangan));if(!confirm(`Impor ${clean.length} baris dengan mengganti SELURUH data bersama? Tindakan ini memengaruhi semua pengguna dan tidak dapat dibatalkan otomatis.`))return;setBusy(true);const{error:delError}=await client.from(TABLE).delete().not('id','is',null);if(delError)throw delError;for(let i=0;i<clean.length;i+=100){const batch=clean.slice(i,i+100).map(r=>({...r,created_by:currentUser.id}));const{error}=await client.from(TABLE).insert(batch);if(error)throw error;}await loadRecords();toast(`${clean.length} baris berhasil diimpor ke database.`);}catch(err){console.error(err);alert('Import gagal: '+err.message+'\nPeriksa data database sebelum mencoba kembali.');await loadRecords();}finally{setBusy(false);e.target.value='';}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('authError').textContent='';$('loginBtn').disabled=true;try{const{data:result,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;showApp(result.user);await loadRecords();subscribeRealtime();}catch(err){$('authError').textContent=err.message||'Login gagal.';}finally{$('loginBtn').disabled=false;}});
+$('logoutBtn').addEventListener('click',async()=>{if(!confirm('Logout dari MONO Data Tracker?'))return;if(realtimeChannel){await client.removeChannel(realtimeChannel);realtimeChannel=null;}const{error}=await client.auth.signOut();if(error){toast('Logout gagal: '+error.message);return;}currentUser=null;data=[];render();showLogin();});
+client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){currentUser=null;data=[];showLogin();}else if(session?.user&&!currentUser){currentUser=session.user;showApp(session.user);setTimeout(async()=>{await loadRecords();subscribeRealtime();},0);}});
+(async()=>{if(!window.supabase){showLogin('Library Supabase gagal dimuat. Periksa koneksi internet.');return;}const{data:sessionData,error}=await client.auth.getSession();if(error){showLogin(error.message);return;}if(sessionData.session?.user){showApp(sessionData.session.user);await loadRecords();subscribeRealtime();}else showLogin();})();
 })();
 </script>
 </body>
